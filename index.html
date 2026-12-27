@@ -26,6 +26,223 @@
 @media(max-width:700px){.wrap{width:calc(100% - 28px)}.topline .wrap{min-height:30px}.top-items{display:none}.header-main{height:auto;min-height:66px;grid-template-columns:auto 1fr auto;gap:9px;padding:9px 0}.brand-icon{width:36px;height:36px}.brand-text{font-size:17px}.brand-tag{font-size:8px}.searchbar{grid-column:1/-2;grid-row:2;max-width:none}.searchbar input{padding-top:10px;padding-bottom:10px;font-size:11px}.header-actions{grid-column:3;grid-row:1}.header-action{padding:8px 9px;font-size:10px}.header-action .action-label{display:none}.menu-toggle{display:block}.navline{display:none}.navline.open{display:block}.navline.open .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:7px 0 12px}.navline a,.navline button{padding:10px;text-align:left;border-bottom:1px solid #f1f1eb}.hero{padding-top:13px}.hero-panel{min-height:350px;background-position:58% center;border-radius:16px;align-items:flex-start}.hero-panel:before{background:linear-gradient(90deg,rgba(249,248,238,.96),rgba(249,248,238,.8) 52%,rgba(249,248,238,.12))}.hero-copy{width:75%;padding:34px 0 32px 23px}.hero h1{font-size:43px}.hero p{font-size:12px;max-width:290px}.benefits{grid-template-columns:1fr 1fr;gap:12px;padding:15px 4px 0}.benefit{justify-content:flex-start;font-size:10px}.section{padding:42px 0}.section-head{align-items:flex-start}.section-head h2{font-size:30px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card img{height:110px}.category-card strong{font-size:10px}.product-tools{align-items:flex-start}.filter-chips{gap:5px}.chip{font-size:9px;padding:7px 10px}.tool-right{width:100%;justify-content:space-between}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-image{height:138px}.product-content{padding:10px}.product-name{font-size:11px;min-height:30px}.price{font-size:16px}.product-actions{gap:5px}.product-actions .btn{font-size:9px;padding:8px 5px}.story-panel{grid-template-columns:1fr;padding:25px 22px}.story-panel h2{font-size:27px}.story-art{display:none}.footer-grid{grid-template-columns:1fr 1fr;gap:22px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column}.admin-wrap{width:calc(100% - 24px);margin:20px auto}.admin-heading{align-items:flex-start;flex-direction:column}.admin-heading h1{font-size:27px}.admin-card-head{align-items:flex-start;flex-direction:column}.admin-tools{width:100%}.admin-tools input{max-width:none;flex:1}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:22px}.admin-tabs{overflow:auto;padding-bottom:4px}.admin-tab{white-space:nowrap}.form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.product-image{height:120px}.product-actions{flex-direction:column}.product-actions .btn{width:100%}.brand-text{font-size:15px}.header-action{padding:7px}.hero-copy{width:82%;padding-left:18px}.hero h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* ------------------------------------------------------------
+   Mobile-first corrective layer (v3.1)
+   Keeps the desktop design intact while preventing narrow-screen
+   overflow in the header, navigation, product cards, dialogs and admin.
+------------------------------------------------------------- */
+@media (max-width:700px){
+  html{scroll-padding-top:132px;-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+  img{max-width:100%}
+  .wrap{width:calc(100% - 28px);max-width:100%}
+
+  /* Header: use two clear rows instead of a cramped three-column grid. */
+  .header-main{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:9px 10px;height:auto;min-height:0;padding:10px 0;
+  }
+  .brand{flex:1 1 auto;min-width:0;gap:8px}
+  .brand-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;font-size:21px}
+  .brand-text{font-size:clamp(15px,4.4vw,18px);white-space:nowrap}
+  .brand-tag{font-size:7px;letter-spacing:.06em}
+  .header-actions{display:flex;flex:0 0 auto;align-items:center;gap:6px;margin-left:auto}
+  .header-action{min-height:38px;padding:7px 9px;font-size:10px;gap:6px}
+  .header-action .action-label{display:none}
+  .cart-count{min-width:18px;height:18px;font-size:9px}
+  .menu-toggle{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;font-size:19px}
+  .searchbar{order:3;flex:0 0 100%;width:100%;max-width:none;margin:1px 0 0}
+  .searchbar input{min-width:0;padding:11px 46px 11px 15px;font-size:13px}
+  .searchbar button{width:34px;right:5px;top:5px;bottom:5px}
+
+  /* The menu becomes a full-width dropdown below the sticky header. */
+  .site-header{position:sticky;top:0}
+  .navline{display:none;position:absolute;left:0;right:0;top:100%;z-index:45;
+    background:#fff;border-top:1px solid var(--line);box-shadow:0 14px 24px rgba(22,45,28,.13);
+    max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain}
+  .navline.open{display:block}
+  .navline.open .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:6px 0 10px}
+  .navline a,.navline button{min-width:0;padding:13px 9px;font-size:12px;border-bottom:1px solid #f1f1eb}
+
+  /* Hero and introductory content. */
+  .hero{padding-top:12px}
+  .hero-panel{min-height:310px;height:auto;border-radius:15px;background-position:64% center;align-items:center}
+  .hero-panel:before{background:linear-gradient(90deg,rgba(249,248,238,.97) 0%,rgba(249,248,238,.91) 48%,rgba(249,248,238,.38) 78%,rgba(0,0,0,.04) 100%)}
+  .hero-copy{width:min(100%,330px);padding:27px 16px 28px 19px}
+  .eyebrow{font-size:9px;letter-spacing:.12em}
+  .hero h1{font-size:clamp(32px,9vw,42px);line-height:1.04;margin:10px 0 11px;overflow-wrap:anywhere}
+  .hero p{font-size:12px;line-height:1.5;max-width:270px;margin-bottom:16px}
+  .hero-actions{gap:8px;max-width:260px}
+  .hero-actions .btn{padding:11px 12px;font-size:11px}
+  .benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;padding:14px 2px 0}
+  .benefit{justify-content:flex-start;min-width:0;font-size:10px;line-height:1.3;gap:7px}
+  .benefit b{font-size:16px;flex:0 0 auto}
+
+  /* Category and product grids stay within the viewport. */
+  .section{padding:34px 0}
+  .section-head{align-items:flex-start;gap:10px;margin-bottom:17px}
+  .section-head>div{min-width:0}
+  .section-head h2{font-size:clamp(23px,6.5vw,29px);line-height:1.12}
+  .section-head p{font-size:11px;line-height:1.45}
+  .section-head .head-link{font-size:10px;white-space:normal;text-align:right}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .category-card{min-width:0;border-radius:13px}
+  .category-card img{height:clamp(88px,26vw,112px)}
+  .category-card strong{font-size:10px;padding:9px 5px 3px;overflow-wrap:anywhere}
+  .category-card small{font-size:9px;padding:0 5px 9px}
+  .product-tools{align-items:flex-start;gap:10px;margin-bottom:14px}
+  .filter-chips{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 5px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .chip{flex:0 0 auto;padding:8px 11px;font-size:10px}
+  .tool-right{width:100%;display:flex;justify-content:space-between;gap:8px;font-size:10px}
+  .tool-right select{min-width:0;max-width:62%;font-size:10px;padding:8px 10px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .product-card{min-width:0;border-radius:13px}
+  .product-image{height:auto;aspect-ratio:1.18/1;min-height:105px;max-height:150px}
+  .product-badge{top:7px;left:7px;padding:4px 7px;font-size:8px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .product-content{padding:9px 9px 10px;min-width:0}
+  .product-cat{font-size:8px;letter-spacing:.06em;overflow-wrap:anywhere}
+  .product-name{font-size:11px;line-height:1.3;min-height:29px;margin:4px 0 3px;overflow-wrap:anywhere}
+  .product-unit{font-size:9px;margin-bottom:7px}
+  .product-bottom{min-width:0}
+  .price{font-size:clamp(14px,4vw,17px);letter-spacing:-.03em;overflow-wrap:anywhere}
+  .price small{font-size:8px}
+  .product-actions{display:flex;gap:5px;margin-top:9px}
+  .product-actions .btn{min-width:0;flex:1 1 0;padding:9px 3px;font-size:9px;line-height:1.15;white-space:normal;border-radius:9px}
+  .notice-inline{font-size:10px;line-height:1.5}
+  .story-panel{grid-template-columns:1fr;padding:22px 18px;gap:10px;border-radius:16px}
+  .story-panel h2{font-size:25px}
+  .story-panel p{font-size:11px;line-height:1.6}
+  .story-art{display:none}
+
+  /* Footer, floating actions and notifications. */
+  .footer{padding:32px 0 16px}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding-bottom:20px}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .footer-grid>div{min-width:0}
+  .footer p,.footer li{font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+  .footer-bottom{display:flex;flex-direction:column;gap:8px;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+  .wa-float{width:48px;height:48px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:21px}
+  .toast{width:calc(100% - 28px);max-width:360px;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateY(18px);text-align:center;border-radius:13px;line-height:1.4}
+  .toast.show{transform:translateY(0)}
+
+  /* Product pages and pop-up dialogs use a single readable column. */
+  #productDetailContent>div{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:14px!important;border-radius:15px!important}
+  #productDetailContent>div>img{width:100%;max-height:260px;aspect-ratio:16/10!important;object-fit:cover}
+  #detailBody>div{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+  #detailBody>div>img{width:100%;max-height:210px;aspect-ratio:16/9!important;object-fit:cover}
+  .modal-backdrop{padding:8px;align-items:flex-end;justify-content:center}
+  .modal,.modal.wide{width:100%;max-width:100%;max-height:88dvh;border-radius:18px 18px 10px 10px;overflow:auto;overscroll-behavior:contain}
+  .modal-head{padding:13px 15px}
+  .modal-head h2{font-size:18px;line-height:1.2}
+  .modal-body{padding:15px}
+  .form-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .field{min-width:0}
+  .field input,.field select,.field textarea{font-size:16px;min-height:44px}
+  .field textarea{min-height:90px}
+  .form-actions{display:flex;flex-direction:column-reverse;gap:8px}
+  .form-actions .btn{width:100%;min-height:42px}
+  .cart-row{grid-template-columns:48px minmax(0,1fr);gap:8px;padding:10px 0}
+  .cart-row img{width:48px;height:48px}
+  .cart-row strong{grid-column:2;justify-self:start;font-size:12px}
+  .cart-row h4{font-size:11px;overflow-wrap:anywhere}
+  .cart-row p{font-size:9px}
+  .qty-control{gap:6px;flex-wrap:wrap}
+  .qty-control button{width:30px;height:30px}
+
+  /* Admin panel: keep controls tappable and confine table scrolling. */
+  .admin-top .wrap{min-height:0;padding:12px 0;flex-wrap:wrap;align-items:flex-start}
+  .admin-top .wrap>div:last-child{display:flex;gap:6px;flex-wrap:wrap}
+  .admin-top .btn{min-height:38px;padding:9px 12px}
+  .admin-wrap{width:calc(100% - 24px);margin:16px auto 36px}
+  .admin-heading{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .admin-heading h1{font-size:25px}
+  .admin-heading>.btn{width:100%;min-height:42px}
+  .admin-warning{font-size:10px;line-height:1.5;padding:11px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat{min-width:0;padding:10px 8px;border-radius:11px}
+  .stat small{font-size:9px;line-height:1.25}
+  .stat strong{font-size:clamp(18px,5vw,22px)}
+  .admin-tabs{max-width:100%;overflow-x:auto;white-space:nowrap;padding:0 0 6px;-webkit-overflow-scrolling:touch}
+  .admin-tab{flex:0 0 auto;padding:10px 12px;min-height:38px}
+  .admin-card{min-width:0;border-radius:12px}
+  .admin-card-head{padding:13px;align-items:stretch;gap:10px}
+  .admin-tools{display:flex;flex-wrap:wrap;width:100%;gap:7px}
+  .admin-tools input{flex:1 1 150px;min-width:0;max-width:none;min-height:40px;font-size:16px}
+  .admin-tools .btn{flex:0 0 auto;min-height:40px}
+  .table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .admin-table{min-width:700px}
+  .admin-price{min-height:38px;font-size:14px}
+  .status-select{min-height:36px;font-size:12px}
+  .mini-btn{min-height:34px;padding:7px 9px;font-size:10px}
+  .settings-body{padding:13px}
+}
+
+@media (max-width:420px){
+  .topline{font-size:10px}
+  .hero-panel{min-height:292px}
+  .hero-copy{padding-left:16px;padding-right:12px}
+  .hero h1{font-size:clamp(30px,8.7vw,37px)}
+  .hero-actions{max-width:230px}
+  .hero-actions .btn{width:100%;}
+  .section-head{flex-wrap:wrap}
+  .section-head .head-link{margin-left:auto}
+  .category-card img{height:94px}
+  .product-image{min-height:100px}
+  .product-actions .btn{font-size:8.5px;padding:8px 2px}
+  .footer-grid{grid-template-columns:1fr;gap:16px}
+  .footer-grid>div:first-child{grid-column:auto}
+}
+
+@media (max-width:350px){
+  .wrap{width:calc(100% - 22px)}
+  .brand-text{font-size:14px}
+  .brand-icon{width:31px;height:31px;flex-basis:31px}
+  .header-main{gap:8px}
+  .header-action{padding:6px 7px}
+  .menu-toggle{width:36px;height:36px;flex-basis:36px}
+  .product-grid{gap:7px}
+  .product-content{padding:8px 7px}
+  .product-actions{gap:4px}
+  .product-actions .btn{font-size:8px}
+  .stats{gap:4px}
+  .stat{padding:9px 6px}
+}
+
+@media (min-width:701px) and (max-width:980px){
+  .header-main{grid-template-columns:auto minmax(150px,1fr) auto;gap:14px}
+  .brand-text{font-size:18px}
+  .navline .wrap{gap:13px;justify-content:space-between}
+  .navline a,.navline button{font-size:11px}
+  .hero-panel{min-height:340px}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.filter-chips{scroll-behavior:auto}}
+
+
+.mobile-table-hint{display:none}
+@media(max-width:700px){.mobile-table-hint{display:block;padding:9px 13px 0;color:#7d897b;font-size:10px;line-height:1.4}}
+
+
+/* Mobile admin catalogue: card controls replace the wide desktop table. */
+.admin-mobile-rows{display:none}
+.admin-mobile-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;display:grid;gap:10px;min-width:0;box-shadow:0 3px 12px rgba(25,48,31,.04)}
+.admin-mobile-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+.admin-mobile-card-head strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere;color:#263c2c}
+.admin-mobile-card-head small{font-size:9px;color:#8d998b;white-space:nowrap}
+.admin-mobile-meta{display:flex;gap:8px;flex-wrap:wrap;color:#738071;font-size:10px}
+.admin-mobile-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.admin-mobile-controls label{display:grid;gap:5px;min-width:0;color:#758174;font-size:10px;font-weight:700}
+.admin-mobile-controls input,.admin-mobile-controls select{width:100%;min-width:0;min-height:42px;border:1px solid #dfe6dc;border-radius:10px;background:#fbfcfa;color:#263c2c;padding:8px 10px;font-size:14px}
+.admin-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.admin-mobile-actions .mini-btn{min-height:38px;border-radius:9px;font-size:11px}
+.admin-mobile-empty{padding:22px 12px;text-align:center;color:#778376;font-size:12px;border:1px dashed #d9e2d6;border-radius:12px}
+@media(max-width:700px){
+ .table-wrap{display:none!important}
+ .admin-mobile-rows{display:grid;gap:9px;padding:12px}
+ .mobile-table-hint{padding:10px 13px 0;color:#7d897b;font-size:10px;line-height:1.4}
+}
+
 </style>
 <script type="application/ld+json" id="storeSchema">{"@context":"https://schema.org","@type":"Store","name":"DoğalBazar","url":"https://dogalbazar.com/","description":"DoğalBazar ürün kataloğu: kuruyemiş, kuru meyve, yöresel ürünler, bal, pekmez, zeytin ve zeytinyağı.","telephone":["+90-554-939-09-09","+90-507-246-09-09"],"email":"info@dogalbazar.com","address":[{"@type":"PostalAddress","streetAddress":"Seyitgazi Sokak No: 8/A Cevizli","addressLocality":"Kartal","addressRegion":"İstanbul","addressCountry":"TR"},{"@type":"PostalAddress","streetAddress":"Cumhuriyet Mah. Akbank ABM Çayırova / Şekerpınar","addressRegion":"Kocaeli","addressCountry":"TR"}]}</script>
 </head>
@@ -51,7 +268,7 @@
   <a class="wa-float" id="floatingWhatsapp" href="https://wa.me/905549390909" target="_blank" rel="noopener" aria-label="WhatsApp sipariş hattı">☏</a>
 </div>
 
-<section class="admin-view hidden" id="adminView" aria-label="Yönetim paneli"><div class="admin-top"><div class="wrap"><div class="admin-brand">DOĞALBAZAR <small>Yönetim Paneli · Ürün & Fiyat Yönetimi</small></div><div style="display:flex;gap:8px"><button class="btn btn-outline" style="color:#fff;border-color:#718875;background:transparent" id="backToSite">Siteyi Gör</button><button class="btn btn-primary" style="background:#fff;color:#244b35" id="logoutAdmin">Çıkış</button></div></div></div><div class="admin-wrap"><div class="admin-heading"><div><h1>Kontrol Merkezi</h1><p>Ürünleri, fiyatları, görselleri ve mağaza bilgilerini buradan yönet.</p></div><button class="btn btn-primary" id="addProductBtn">＋ Yeni Ürün Ekle</button></div><div class="admin-warning"><strong>Önemli:</strong> Bu sadece HTML/JavaScript demo panelidir. Veriler bu tarayıcıda saklanır; başka müşterilere veya cihazlara eşitlenmez. Giriş parolası da kaynak kodundan görülebilir. Herkese açık gerçek admin paneli için sunucu/veritabanı ve sunucu tarafı kimlik doğrulaması gerekir. Başlangıç fiyatları eski indekslenmiş katalogdan alındı; güncel değildir ve kontrol edilmelidir.</div><div class="stats"><div class="stat"><small>Toplam ürün</small><strong id="statTotal">0</strong></div><div class="stat"><small>Yayındaki ürün</small><strong id="statActive">0</strong></div><div class="stat"><small>Stokta olan ürün</small><strong id="statStock">0</strong></div></div><div class="admin-tabs"><button class="admin-tab active" data-tab="productsPanel">Ürünler & Fiyatlar</button><button class="admin-tab" data-tab="settingsPanel">Site Ayarları</button><button class="admin-tab" data-tab="backupPanel">Yedekleme</button></div><div class="admin-panel active" id="productsPanel"><div class="admin-card"><div class="admin-card-head"><div><h2>Ürün kataloğu</h2><p>Fiyatı tabloda değiştir; ürün bilgilerini düzenle.</p></div><div class="admin-tools"><input id="adminSearch" placeholder="Ürün ara..." aria-label="Panelde ürün ara"><button class="btn btn-primary" id="addProductBtn2" type="button">＋ Ekle</button></div></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>Ürün</th><th>Kategori</th><th>Paket</th><th>Fiyat (₺)</th><th>Yayın / Stok</th><th>İşlem</th></tr></thead><tbody id="adminProductRows"></tbody></table></div></div></div><div class="admin-panel" id="settingsPanel"><div class="admin-card"><div class="admin-card-head"><div><h2>Mağaza ve sipariş bilgileri</h2><p>Buradaki bilgiler müşteri sayfasında güncellenir.</p></div></div><div class="settings-body"><div class="form-grid"><div class="field"><label>Birinci telefon</label><input id="settingPhone1"></div><div class="field"><label>İkinci telefon</label><input id="settingPhone2"></div><div class="field"><label>WhatsApp numarası (ülke koduyla, yalnızca rakam)</label><input id="settingWhatsapp" placeholder="905549390909"></div><div class="field"><label>Üst duyuru metni</label><input id="settingAnnouncement" maxlength="120"></div></div><div class="field"><label>İstanbul adresi</label><input id="settingAddress1"></div><div class="field"><label>Kocaeli adresi</label><input id="settingAddress2"></div><button class="btn btn-primary" id="saveSettings">Ayarları Kaydet</button></div></div></div><div class="admin-panel" id="backupPanel"><div class="admin-card"><div class="admin-card-head"><div><h2>Verilerini yedekle ve taşı</h2><p>JSON yedeği oluşturabilir veya başka tarayıcıdaki verileri içeri aktarabilirsin.</p></div></div><div class="settings-body"><p class="muted-note">Bu işlem verileri başka tarayıcıya elle taşımayı sağlar. Ortak sunucu veritabanı oluşturmaz.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin:15px 0"><button class="btn btn-primary" id="exportData">↓ JSON Yedeği İndir</button><label class="btn btn-soft" for="importFile">↑ JSON Yedeği Yükle</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><button class="btn btn-danger" id="resetData">Başlangıç Ürünlerini Yükle</button></div></div></div><div class="admin-footer">DoğalBazar · Tarayıcıda çalışan demo yönetim paneli</div></div></section>
+<section class="admin-view hidden" id="adminView" aria-label="Yönetim paneli"><div class="admin-top"><div class="wrap"><div class="admin-brand">DOĞALBAZAR <small>Yönetim Paneli · Ürün & Fiyat Yönetimi</small></div><div style="display:flex;gap:8px"><button class="btn btn-outline" style="color:#fff;border-color:#718875;background:transparent" id="backToSite">Siteyi Gör</button><button class="btn btn-primary" style="background:#fff;color:#244b35" id="logoutAdmin">Çıkış</button></div></div></div><div class="admin-wrap"><div class="admin-heading"><div><h1>Kontrol Merkezi</h1><p>Ürünleri, fiyatları, görselleri ve mağaza bilgilerini buradan yönet.</p></div><button class="btn btn-primary" id="addProductBtn">＋ Yeni Ürün Ekle</button></div><div class="admin-warning"><strong>Önemli:</strong> Bu sadece HTML/JavaScript demo panelidir. Veriler bu tarayıcıda saklanır; başka müşterilere veya cihazlara eşitlenmez. Giriş parolası da kaynak kodundan görülebilir. Herkese açık gerçek admin paneli için sunucu/veritabanı ve sunucu tarafı kimlik doğrulaması gerekir. Başlangıç fiyatları eski indekslenmiş katalogdan alındı; güncel değildir ve kontrol edilmelidir.</div><div class="stats"><div class="stat"><small>Toplam ürün</small><strong id="statTotal">0</strong></div><div class="stat"><small>Yayındaki ürün</small><strong id="statActive">0</strong></div><div class="stat"><small>Stokta olan ürün</small><strong id="statStock">0</strong></div></div><div class="admin-tabs"><button class="admin-tab active" data-tab="productsPanel">Ürünler & Fiyatlar</button><button class="admin-tab" data-tab="settingsPanel">Site Ayarları</button><button class="admin-tab" data-tab="backupPanel">Yedekleme</button></div><div class="admin-panel active" id="productsPanel"><div class="admin-card"><div class="admin-card-head"><div><h2>Ürün kataloğu</h2><p>Fiyatı tabloda değiştir; ürün bilgilerini düzenle.</p></div><div class="admin-tools"><input id="adminSearch" placeholder="Ürün ara..." aria-label="Panelde ürün ara"><button class="btn btn-primary" id="addProductBtn2" type="button">＋ Ekle</button></div></div><div class="mobile-table-hint" aria-hidden="true">Ürünleri telefon ekranına uygun kartlardan yönetebilirsin.</div><div id="adminMobileRows" class="admin-mobile-rows" aria-label="Mobil ürün listesi"></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>Ürün</th><th>Kategori</th><th>Paket</th><th>Fiyat (₺)</th><th>Yayın / Stok</th><th>İşlem</th></tr></thead><tbody id="adminProductRows"></tbody></table></div></div></div><div class="admin-panel" id="settingsPanel"><div class="admin-card"><div class="admin-card-head"><div><h2>Mağaza ve sipariş bilgileri</h2><p>Buradaki bilgiler müşteri sayfasında güncellenir.</p></div></div><div class="settings-body"><div class="form-grid"><div class="field"><label>Birinci telefon</label><input id="settingPhone1"></div><div class="field"><label>İkinci telefon</label><input id="settingPhone2"></div><div class="field"><label>WhatsApp numarası (ülke koduyla, yalnızca rakam)</label><input id="settingWhatsapp" placeholder="905549390909"></div><div class="field"><label>Üst duyuru metni</label><input id="settingAnnouncement" maxlength="120"></div></div><div class="field"><label>İstanbul adresi</label><input id="settingAddress1"></div><div class="field"><label>Kocaeli adresi</label><input id="settingAddress2"></div><button class="btn btn-primary" id="saveSettings">Ayarları Kaydet</button></div></div></div><div class="admin-panel" id="backupPanel"><div class="admin-card"><div class="admin-card-head"><div><h2>Verilerini yedekle ve taşı</h2><p>JSON yedeği oluşturabilir veya başka tarayıcıdaki verileri içeri aktarabilirsin.</p></div></div><div class="settings-body"><p class="muted-note">Bu işlem verileri başka tarayıcıya elle taşımayı sağlar. Ortak sunucu veritabanı oluşturmaz.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin:15px 0"><button class="btn btn-primary" id="exportData">↓ JSON Yedeği İndir</button><label class="btn btn-soft" for="importFile">↑ JSON Yedeği Yükle</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><button class="btn btn-danger" id="resetData">Başlangıç Ürünlerini Yükle</button></div></div></div><div class="admin-footer">DoğalBazar · Tarayıcıda çalışan demo yönetim paneli</div></div></section>
 
 <div class="modal-backdrop" id="loginModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-head"><h2 id="loginTitle">Yönetici Girişi</h2><button class="close-btn" data-close="loginModal" aria-label="Kapat">×</button></div><form class="modal-body" id="loginForm"><p class="muted-note">Demo parolası: <strong>admin12345</strong>. Bu HTML sürümünde parola gerçek bir güvenlik sağlamaz; internete açık panel için sunucu tarafı giriş gerekir.</p><div class="field"><label for="adminPassword">Yönetici parolası</label><input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Parolanı gir"></div><div class="form-actions"><button type="button" class="btn btn-outline" data-close="loginModal">Vazgeç</button><button type="submit" class="btn btn-primary">Panele Giriş</button></div></form></div></div>
 <div class="modal-backdrop" id="productModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"><div class="modal-head"><h2 id="productModalTitle">Ürün düzenle</h2><button class="close-btn" data-close="productModal" aria-label="Kapat">×</button></div><form class="modal-body" id="productForm"><input type="hidden" id="editId"><div class="field"><label for="editName">Ürün adı</label><input id="editName" required maxlength="90"></div><div class="form-grid"><div class="field"><label for="editCategory">Kategori</label><select id="editCategory"></select></div><div class="field"><label for="editUnit">Gramaj / paket</label><input id="editUnit" placeholder="250 gr" required maxlength="30"></div><div class="field"><label for="editPrice">Fiyat (₺)</label><input id="editPrice" type="number" min="0" step="0.01" required></div><div class="field"><label for="editImageUrl">Görsel URL (isteğe bağlı)</label><input id="editImageUrl" type="url" placeholder="https://..."></div></div><div class="field"><label for="editImageFile">Veya görsel dosyası yükle</label><input id="editImageFile" type="file" accept="image/*"><div style="display:flex;gap:12px;align-items:center"><img id="imagePreview" class="image-preview" src="assets/nuts.webp" alt="Ürün görseli önizlemesi"><small id="imageHelp" style="font-size:10px;color:#859184">Görsel yüklenirse tarayıcıda küçültülerek saklanır.</small></div></div><div class="field"><label for="editDescription">Kısa açıklama</label><textarea id="editDescription" maxlength="180"></textarea></div><div class="form-grid"><div class="field"><label for="editStock">Stok durumu</label><select id="editStock"><option value="in">Stokta</option><option value="out">Tükendi</option></select></div><div class="field"><label for="editActive">Yayın durumu</label><select id="editActive"><option value="true">Yayında</option><option value="false">Gizli</option></select></div></div><div class="field"><label><input type="checkbox" id="editFeatured"> Ana sayfada öne çıkar</label></div><div class="form-actions"><button type="button" class="btn btn-outline" data-close="productModal">İptal</button><button type="submit" class="btn btn-primary">Kaydet</button></div></form></div></div>
@@ -77,14 +294,26 @@ let products=safeProducts(readJSON(LS_PRODUCTS,SEED_PRODUCTS))||safeProducts(SEE
 let settings={...DEFAULT_SETTINGS,...readJSON(LS_SETTINGS,{})};
 let cart=readJSON(LS_CART,{});if(!cart||typeof cart!=='object'||Array.isArray(cart))cart={};
 let activeCategory='all',searchTerm='',currentProduct=null,uploadedImage='',toastTimer;
-function saveAll(){try{localStorage.setItem(LS_PRODUCTS,JSON.stringify(products));localStorage.setItem(LS_SETTINGS,JSON.stringify(settings));localStorage.setItem(LS_CART,JSON.stringify(cart));return true}catch(e){notify('Tarayıcı depolama alanı doldu. Daha küçük görsel yükleyin veya JSON yedeği alın.');return false}}
+function saveAll(){
+  const entries=[[LS_PRODUCTS,JSON.stringify(products)],[LS_SETTINGS,JSON.stringify(settings)],[LS_CART,JSON.stringify(cart)]];
+  const previous=[];
+  try{
+    for(const [key] of entries)previous.push([key,localStorage.getItem(key)]);
+    for(const [key,value] of entries)localStorage.setItem(key,value);
+    return true;
+  }catch(e){
+    for(const [key,value] of previous){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch{}}
+    notify('Tarayıcı depolama alanı doldu veya kullanılamıyor. Daha küçük görsel yükleyin ya da JSON yedeği alın.');
+    return false;
+  }
+}
 function notify(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
 function waUrl(message='Merhaba, ürünler hakkında bilgi almak istiyorum.'){return 'https://wa.me/'+settings.whatsapp+'?text='+encodeURIComponent(message)}
 function updateContacts(){ $('address1').textContent=settings.address1;$('address2').textContent=settings.address2;[['phoneLink1',settings.phone1],['phoneLink2',settings.phone2]].forEach(([id,value])=>{$(id).textContent=value;$(id).href='tel:'+value.replace(/\D/g,'')});['heroWhatsapp','footerWhatsapp','floatingWhatsapp'].forEach(id=>{$(id).href=waUrl()});$('announcementText')?.replaceChildren(document.createTextNode(settings.announcement));}
 function renderCategories(){ $('categoryGrid').innerHTML=CATEGORIES.map(c=>{const count=products.filter(p=>p.active&&p.category===c.id).length;return `<button class="category-card" type="button" data-cat="${c.id}" aria-label="${escapeHtml(c.name)} kategorisini göster"><img src="${c.image}" alt="${escapeHtml(c.name)} ürün grubu" loading="lazy" width="360" height="210"><strong>${escapeHtml(c.name)}</strong><small>${count} ürün</small></button>`}).join('');$('filterBar').innerHTML=[{id:'all',name:'Tümü'},...CATEGORIES].map(c=>`<button class="chip ${activeCategory===c.id?'active':''}" type="button" data-cat="${c.id}">${escapeHtml(c.name)}</button>`).join('');}
 function visibleProducts(){let list=products.filter(p=>p.active&&(activeCategory==='all'||p.category===activeCategory)&&(!searchTerm||(p.name+' '+p.description+' '+category(p.category).name).toLocaleLowerCase('tr').includes(searchTerm.toLocaleLowerCase('tr'))));const sort=$('sortSelect').value;if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'tr'));if(sort==='priceAsc')list.sort((a,b)=>a.price-b.price);if(sort==='priceDesc')list.sort((a,b)=>b.price-a.price);if(sort==='featured')list.sort((a,b)=>Number(b.featured)-Number(a.featured)||a.name.localeCompare(b.name,'tr'));return list;}
 function renderProducts(){const list=visibleProducts();$('productsTitle').textContent=searchTerm?'Arama Sonuçları':activeCategory==='all'?'Ürünlerimiz':category(activeCategory).name;$('productCount').textContent=list.length+' ürün';$('productsGrid').innerHTML=list.length?list.map(p=>{const c=category(p.category);const badge=p.stock==='out'?'Tükendi':p.featured?'Öne Çıkan':'';return `<article class="product-card"><a class="product-image" href="?urun=${encodeURIComponent(p.slug)}" data-product-link="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} detayını aç"><img src="${escapeHtml(p.image||c.image)}" alt="${escapeHtml(c.name)} ürün grubu görseli" loading="lazy" width="520" height="390"><span class="product-badge ${p.stock==='out'?'out':''}">${badge||escapeHtml(c.name)}</span></a><div class="product-content"><div class="product-cat">${escapeHtml(c.name)}</div><h3 class="product-name"><a href="?urun=${encodeURIComponent(p.slug)}" data-product-link="${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></h3><p class="product-unit">${escapeHtml(p.unit)}</p><div class="product-bottom"><div class="price">${money(p.price)} <small> / paket</small></div></div><div class="product-actions"><button class="btn btn-soft" type="button" data-detail="${escapeHtml(p.id)}">İncele</button><button class="btn btn-primary" type="button" data-add="${escapeHtml(p.id)}" ${p.stock==='out'?'disabled':''}>${p.stock==='out'?'Tükendi':'Sepete Ekle'}</button></div></div></article>`}).join(''):'<div class="no-results"><strong>Ürün bulunamadı.</strong><p>Arama kelimesini değiştirebilir veya başka bir kategori seçebilirsin.</p><button class="btn btn-outline" id="clearFilters" type="button">Filtreleri temizle</button></div>';}
-function addToCart(id,qty=1){const p=products.find(x=>x.id===id);if(!p||!p.active||p.stock==='out'){notify('Bu ürün şu anda siparişe açık değil.');return}cart[id]=Math.min(99,(Number(cart[id])||0)+qty);saveAll();renderCartCount();renderCart();notify(p.name+' sepete eklendi.');}
+function addToCart(id,qty=1){const p=products.find(x=>x.id===id);if(!p||!p.active||p.stock==='out'){notify('Bu ürün şu anda siparişe açık değil.');return}const previous=cart[id];cart[id]=Math.min(99,(Number(cart[id])||0)+qty);if(!saveAll()){if(previous===undefined)delete cart[id];else cart[id]=previous;renderCartCount();renderCart();return}renderCartCount();renderCart();notify(p.name+' sepete eklendi.')}
 function cartTotal(){return Object.entries(cart).reduce((sum,[id,q])=>{const p=products.find(x=>x.id===id);return sum+(p?Math.max(0,Number(p.price)||0)*Math.max(0,Number(q)||0):0)},0)}
 function renderCartCount(){$('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+Number(b||0),0)}
 function renderCart(){const items=Object.entries(cart).map(([id,qty])=>({p:products.find(x=>x.id===id),qty:Number(qty)})).filter(x=>x.p&&x.qty>0);$('cartItems').innerHTML=items.length?items.map(({p,qty})=>`<div class="cart-row"><img src="${escapeHtml(p.image||category(p.category).image)}" alt="${escapeHtml(p.name)}"><div><h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.unit)} · ${money(p.price)}</p><div class="qty-control"><button type="button" data-qty="${escapeHtml(p.id)}" data-delta="-1" aria-label="Azalt">−</button><span>${qty}</span><button type="button" data-qty="${escapeHtml(p.id)}" data-delta="1" aria-label="Artır">+</button><button type="button" data-remove="${escapeHtml(p.id)}" class="mini-btn danger">Kaldır</button></div></div><strong>${money(p.price*qty)}</strong></div>`).join(''):'<div class="cart-empty">Sepetiniz henüz boş.<br><a href="#urunler" class="head-link" data-close-cart>Ürünleri keşfet →</a></div>';$('cartTotal').textContent=money(cartTotal());let msg='Merhaba, DoğalBazar siparişimi oluşturmak istiyorum:\n';items.forEach(({p,qty})=>{msg+='• '+p.name+' ('+p.unit+') x '+qty+' = '+money(p.price*qty)+'\n'});msg+='\nToplam: '+money(cartTotal())+'\nStok ve fiyatı teyit eder misiniz?';$('checkoutWhatsapp').href=waUrl(msg);$('checkoutWhatsapp').style.opacity=items.length?'1':'.5';$('checkoutWhatsapp').style.pointerEvents=items.length?'auto':'none';}
@@ -96,30 +325,72 @@ function showStorePage(){currentProduct=null;document.querySelectorAll('#heroSec
 function navigateProduct(p){if(!p)return;history.pushState({product:p.id},'', '?urun='+encodeURIComponent(p.slug));showProductPage(p)}
 function routeFromUrl(){const slug=new URLSearchParams(location.search).get('urun');const p=slug?products.find(x=>x.slug===slug):null;if(p)showProductPage(p);else showStorePage()}
 function showAdmin(){ $('storeView').classList.add('hidden');$('adminView').classList.remove('hidden');renderAdmin();window.scrollTo(0,0)}function showStore(){ $('adminView').classList.add('hidden');$('storeView').classList.remove('hidden');closeModal('loginModal');window.scrollTo(0,0);routeFromUrl()}
-function renderAdmin(){ $('statTotal').textContent=products.length;$('statActive').textContent=products.filter(p=>p.active).length;$('statStock').textContent=products.filter(p=>p.stock==='in').length;const q=$('adminSearch').value.toLocaleLowerCase('tr');const rows=products.filter(p=>(p.name+' '+category(p.category).name).toLocaleLowerCase('tr').includes(q));$('adminProductRows').innerHTML=rows.map(p=>`<tr><td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#98a198;font-size:9px">${p.featured?'★ Öne çıkan':''}</span></td><td>${escapeHtml(category(p.category).name)}</td><td>${escapeHtml(p.unit)}</td><td><input class="admin-price" type="number" min="0" step="0.01" value="${Number(p.price)}" data-price="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} fiyatı"></td><td><select class="status-select" data-status="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} durumu"><option value="in|true" ${p.stock==='in'&&p.active?'selected':''}>Yayında · Stokta</option><option value="out|true" ${p.stock==='out'&&p.active?'selected':''}>Yayında · Tükendi</option><option value="in|false" ${p.stock==='in'&&!p.active?'selected':''}>Gizli · Stokta</option><option value="out|false" ${p.stock==='out'&&!p.active?'selected':''}>Gizli · Tükendi</option></select></td><td><div class="row-actions"><button class="mini-btn" type="button" data-edit="${escapeHtml(p.id)}">Düzenle</button><button class="mini-btn danger" type="button" data-delete="${escapeHtml(p.id)}">Sil</button></div></td></tr>`).join('')||'<tr><td colspan="6">Ürün bulunamadı.</td></tr>'}
+function renderAdmin(){
+  $('statTotal').textContent=products.length;
+  $('statActive').textContent=products.filter(p=>p.active).length;
+  $('statStock').textContent=products.filter(p=>p.stock==='in').length;
+  const q=$('adminSearch').value.toLocaleLowerCase('tr');
+  const rows=products.filter(p=>(p.name+' '+category(p.category).name).toLocaleLowerCase('tr').includes(q));
+  const statusOptions=p=>[
+    ['in|true','Yayında · Stokta',p.stock==='in'&&p.active],
+    ['out|true','Yayında · Tükendi',p.stock==='out'&&p.active],
+    ['in|false','Gizli · Stokta',p.stock==='in'&&!p.active],
+    ['out|false','Gizli · Tükendi',p.stock==='out'&&!p.active]
+  ].map(([value,label,selected])=>`<option value="${value}" ${selected?'selected':''}>${label}</option>`).join('');
+  $('adminProductRows').innerHTML=rows.map(p=>`<tr><td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#98a198;font-size:9px">${p.featured?'★ Öne çıkan':''}</span></td><td>${escapeHtml(category(p.category).name)}</td><td>${escapeHtml(p.unit)}</td><td><input class="admin-price" type="number" min="0" step="0.01" value="${Number(p.price)}" data-price="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} fiyatı"></td><td><select class="status-select" data-status="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} durumu">${statusOptions(p)}</select></td><td><div class="row-actions"><button class="mini-btn" type="button" data-edit="${escapeHtml(p.id)}">Düzenle</button><button class="mini-btn danger" type="button" data-delete="${escapeHtml(p.id)}">Sil</button></div></td></tr>`).join('')||'<tr><td colspan="6">Ürün bulunamadı.</td></tr>';
+  $('adminMobileRows').innerHTML=rows.map(p=>`<article class="admin-mobile-card"><div class="admin-mobile-card-head"><strong>${escapeHtml(p.name)}</strong><small>${p.featured?'★ Öne çıkan':''}</small></div><div class="admin-mobile-meta"><span>${escapeHtml(category(p.category).name)}</span><span>·</span><span>${escapeHtml(p.unit)}</span></div><div class="admin-mobile-controls"><label>Fiyat (₺)<input type="number" inputmode="decimal" min="0" step="0.01" value="${Number(p.price)}" data-price="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} fiyatı"></label><label>Yayın / Stok<select data-status="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} durumu">${statusOptions(p)}</select></label></div><div class="admin-mobile-actions"><button class="mini-btn" type="button" data-edit="${escapeHtml(p.id)}">Düzenle</button><button class="mini-btn danger" type="button" data-delete="${escapeHtml(p.id)}">Sil</button></div></article>`).join('')||'<div class="admin-mobile-empty">Aramana uygun ürün bulunamadı.</div>';
+}
 function openEditor(id=null){const p=id?products.find(x=>x.id===id):null;$('productModalTitle').textContent=p?'Ürünü Düzenle':'Yeni Ürün Ekle';$('editId').value=p?.id||'';$('editName').value=p?.name||'';$('editCategory').innerHTML=CATEGORIES.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');$('editCategory').value=p?.category||CATEGORIES[0].id;$('editUnit').value=p?.unit||'';$('editPrice').value=p?.price??'';$('editImageUrl').value=p?.image?.startsWith('https://')?p.image:'';uploadedImage=p?.image||'';$('imagePreview').src=uploadedImage||category(p?.category||CATEGORIES[0].id).image;$('editImageFile').value='';$('editDescription').value=p?.description||'';$('editStock').value=p?.stock||'in';$('editActive').value=String(p?.active??true);$('editFeatured').checked=!!p?.featured;openModal('productModal')}
 function validImageUrl(url){if(!url)return '';try{const u=new URL(url);return ['https:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function updateSettingsForm(){$('settingPhone1').value=settings.phone1;$('settingPhone2').value=settings.phone2;$('settingWhatsapp').value=settings.whatsapp;$('settingAnnouncement').value=settings.announcement;$('settingAddress1').value=settings.address1;$('settingAddress2').value=settings.address2}
 function storeUpdates(){renderCategories();renderProducts();updateContacts();renderCartCount();renderCart()}
 // Site catalogue interactions.
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();searchTerm=$('searchInput').value.trim();activeCategory='all';renderCategories();renderProducts();$('urunler').scrollIntoView({behavior:'smooth'})});$('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.trim();activeCategory='all';renderCategories();renderProducts()});$('sortSelect').addEventListener('change',renderProducts);
-document.addEventListener('click',e=>{const cat=e.target.closest('[data-cat]');if(cat){activeCategory=cat.dataset.cat;searchTerm='';$('searchInput').value='';renderCategories();renderProducts();$('urunler').scrollIntoView({behavior:'smooth'});return}const add=e.target.closest('[data-add]');if(add){addToCart(add.dataset.add);return}const detail=e.target.closest('[data-detail]');if(detail){openDetails(detail.dataset.detail);return}const link=e.target.closest('[data-product-link]');if(link){const p=products.find(x=>x.id===link.dataset.productLink);if(p){e.preventDefault();if($('detailModal').classList.contains('show'))closeModal('detailModal');navigateProduct(p)}return}if(e.target.closest('#clearFilters')){activeCategory='all';searchTerm='';$('searchInput').value='';renderCategories();renderProducts()}if(e.target.closest('#cartOpen')){renderCart();openModal('cartModal')}if(e.target.closest('[data-close-cart]')){closeModal('cartModal')}const qty=e.target.closest('[data-qty]');if(qty){const id=qty.dataset.qty;cart[id]=Math.max(0,Math.min(99,(Number(cart[id])||0)+Number(qty.dataset.delta)));if(!cart[id])delete cart[id];saveAll();renderCartCount();renderCart()}const remove=e.target.closest('[data-remove]');if(remove){delete cart[remove.dataset.remove];saveAll();renderCartCount();renderCart()}});
+document.addEventListener('click',e=>{const cat=e.target.closest('[data-cat]');if(cat){activeCategory=cat.dataset.cat;searchTerm='';$('searchInput').value='';renderCategories();renderProducts();$('urunler').scrollIntoView({behavior:'smooth'});return}const add=e.target.closest('[data-add]');if(add){addToCart(add.dataset.add);return}const detail=e.target.closest('[data-detail]');if(detail){openDetails(detail.dataset.detail);return}const link=e.target.closest('[data-product-link]');if(link){const p=products.find(x=>x.id===link.dataset.productLink);if(p){e.preventDefault();if($('detailModal').classList.contains('show'))closeModal('detailModal');navigateProduct(p)}return}if(e.target.closest('#clearFilters')){activeCategory='all';searchTerm='';$('searchInput').value='';renderCategories();renderProducts()}if(e.target.closest('#cartOpen')){renderCart();openModal('cartModal')}if(e.target.closest('[data-close-cart]')){closeModal('cartModal')}const qty=e.target.closest('[data-qty]');if(qty){const id=qty.dataset.qty,previous={...cart};cart[id]=Math.max(0,Math.min(99,(Number(cart[id])||0)+Number(qty.dataset.delta)));if(!cart[id])delete cart[id];if(!saveAll())cart=previous;renderCartCount();renderCart()}const remove=e.target.closest('[data-remove]');if(remove){const previous={...cart};delete cart[remove.dataset.remove];if(!saveAll())cart=previous;renderCartCount();renderCart()}});
 $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').textContent=open?'×':'☰'});$('mainNav').addEventListener('click',e=>{if(e.target.closest('a')){$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');$('menuToggle').textContent='☰'}});
 document.addEventListener('click',e=>{const anchor=e.target.closest('a[href^="#"]');if(!anchor||!currentProduct)return;const target=anchor.getAttribute('href').slice(1);if(['kategoriler','urunler','hakkimizda','iletisim'].includes(target)){showStorePage();history.pushState({},'', './#'+target);setTimeout(()=>$(target)?.scrollIntoView({behavior:'smooth'}),0)}});
 // Admin login. This is deliberately labelled as a local demo, not real security.
 $('adminEntry').addEventListener('click',()=>openModal('loginModal'));$('loginForm').addEventListener('submit',e=>{e.preventDefault();const pass=localStorage.getItem(LS_PASSWORD)||'admin12345';if($('adminPassword').value===pass){$('adminPassword').value='';closeModal('loginModal');showAdmin()}else notify('Parola hatalı. Tekrar deneyin.')});
-$('adminProductRows').addEventListener('change',e=>{const input=e.target.closest('[data-price]');if(input){const p=products.find(x=>x.id===input.dataset.price);if(!p)return;const val=Number(input.value);if(!Number.isFinite(val)||val<0){input.value=p.price;notify('Geçerli, sıfır veya daha büyük bir fiyat girin.');return}p.price=val;saveAll();storeUpdates();renderAdmin();notify('Fiyat güncellendi.');return}const status=e.target.closest('[data-status]');if(status){const p=products.find(x=>x.id===status.dataset.status);if(!p)return;const [stock,active]=status.value.split('|');p.stock=stock;p.active=active==='true';saveAll();storeUpdates();renderAdmin();notify('Ürün durumu güncellendi.')}});
-$('adminProductRows').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit)openEditor(edit.dataset.edit);if(del){const p=products.find(x=>x.id===del.dataset.delete);if(p&&confirm('“'+p.name+'” ürününü silmek istiyor musun?')){products=products.filter(x=>x.id!==p.id);delete cart[p.id];saveAll();renderAdmin();storeUpdates();notify('Ürün silindi.')}}});
+function handleAdminProductChange(e){
+  const input=e.target.closest('[data-price]');
+  if(input){
+    const p=products.find(x=>x.id===input.dataset.price);if(!p)return;
+    const raw=input.value.trim(),val=Number(raw),previous=p.price;
+    if(!raw||!Number.isFinite(val)||val<0){input.value=previous;notify('Geçerli, sıfır veya daha büyük bir fiyat girin.');return}
+    p.price=val;if(!saveAll()){p.price=previous;input.value=previous;return}
+    storeUpdates();renderAdmin();notify('Fiyat güncellendi.');return;
+  }
+  const status=e.target.closest('[data-status]');
+  if(status){
+    const p=products.find(x=>x.id===status.dataset.status);if(!p)return;
+    const previous={stock:p.stock,active:p.active};const [stock,active]=status.value.split('|');p.stock=stock;p.active=active==='true';
+    if(!saveAll()){p.stock=previous.stock;p.active=previous.active;status.value=previous.stock+'|'+String(previous.active);return}
+    storeUpdates();renderAdmin();notify('Ürün durumu güncellendi.');
+  }
+}
+function handleAdminProductClick(e){
+  const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+  if(edit)openEditor(edit.dataset.edit);
+  if(del){const p=products.find(x=>x.id===del.dataset.delete);if(p&&confirm('“'+p.name+'” ürününü silmek istiyor musun?')){
+    const oldProducts=products,oldCart={...cart};products=products.filter(x=>x.id!==p.id);delete cart[p.id];
+    if(!saveAll()){products=oldProducts;cart=oldCart;renderAdmin();storeUpdates();return}
+    renderAdmin();storeUpdates();notify('Ürün silindi.');
+  }}
+}
+$('adminProductRows').addEventListener('change',handleAdminProductChange);
+$('adminMobileRows').addEventListener('change',handleAdminProductChange);
+$('adminProductRows').addEventListener('click',handleAdminProductClick);
+$('adminMobileRows').addEventListener('click',handleAdminProductClick);
 $('addProductBtn').addEventListener('click',()=>openEditor());$('addProductBtn2').addEventListener('click',()=>openEditor());$('adminSearch').addEventListener('input',renderAdmin);$('backToSite').addEventListener('click',showStore);$('logoutAdmin').addEventListener('click',showStore);
-$('editCategory').addEventListener('change',()=>{if(!$('editId').value&&!uploadedImage)$('imagePreview').src=category($('editCategory').value).image});$('editImageUrl').addEventListener('input',()=>{const url=validImageUrl($('editImageUrl').value.trim());if(url){uploadedImage=url;$('imagePreview').src=url}});
+$('editCategory').addEventListener('change',()=>{if(!$('editId').value&&!uploadedImage)$('imagePreview').src=category($('editCategory').value).image});$('editImageUrl').addEventListener('input',()=>{const url=validImageUrl($('editImageUrl').value.trim());if(url){uploadedImage=url;$('imagePreview').src=url}else{uploadedImage='';$('imagePreview').src=category($('editCategory').value).image}});
 $('editImageFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){notify('Lütfen bir görsel dosyası seçin.');return}if(file.size>6*1024*1024){notify('Görsel en fazla 6 MB olabilir.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);uploadedImage=canvas.toDataURL('image/webp',.78);$('imagePreview').src=uploadedImage;$('editImageUrl').value='';notify('Görsel yüklendi. Kaydedince ürüne uygulanır.')};img.onerror=()=>notify('Görsel okunamadı.');img.src=reader.result};reader.readAsDataURL(file)});
 $('productForm').addEventListener('submit',e=>{e.preventDefault();const id=$('editId').value,old=id?products.find(p=>p.id===id):null,name=$('editName').value.trim(),categoryId=$('editCategory').value,unit=$('editUnit').value.trim(),price=Number($('editPrice').value);if(!name||!unit||!Number.isFinite(price)||price<0){notify('Ürün adı, paket ve geçerli fiyat zorunludur.');return}const image=uploadedImage||validImageUrl($('editImageUrl').value.trim())||category(categoryId).image;const p={id:id||'new-'+Date.now(),slug:old?.slug||slugify(name)+'-'+Date.now().toString(36),name,category:categoryId,unit,price,image,description:$('editDescription').value.trim(),stock:$('editStock').value,active:$('editActive').value==='true',featured:$('editFeatured').checked};if(old)products=products.map(x=>x.id===id?p:x);else products.unshift(p);if(!saveAll()){if(old)products=products.map(x=>x.id===id?old:x);else products=products.filter(x=>x.id!==p.id);return}closeModal('productModal');renderAdmin();storeUpdates();notify(old?'Ürün güncellendi.':'Ürün eklendi.')});
 // Image upload and settings / data tools.
 document.querySelectorAll('.admin-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.admin-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='settingsPanel')updateSettingsForm()}));
-$('saveSettings').addEventListener('click',()=>{const whatsapp=$('settingWhatsapp').value.replace(/\D/g,'');if(whatsapp.length<10){notify('WhatsApp numarasını ülke koduyla girin.');return}settings={phone1:$('settingPhone1').value.trim(),phone2:$('settingPhone2').value.trim(),whatsapp,announcement:$('settingAnnouncement').value.trim(),address1:$('settingAddress1').value.trim(),address2:$('settingAddress2').value.trim()};saveAll();updateContacts();updateProductMeta(currentProduct);notify('Site ayarları kaydedildi.')});
+$('saveSettings').addEventListener('click',()=>{const whatsapp=$('settingWhatsapp').value.replace(/\D/g,'');if(whatsapp.length<10){notify('WhatsApp numarasını ülke koduyla girin.');return}const previous=settings;settings={phone1:$('settingPhone1').value.trim(),phone2:$('settingPhone2').value.trim(),whatsapp,announcement:$('settingAnnouncement').value.trim(),address1:$('settingAddress1').value.trim(),address2:$('settingAddress2').value.trim()};if(!saveAll()){settings=previous;updateSettingsForm();return}updateContacts();updateProductMeta(currentProduct);notify('Site ayarları kaydedildi.')});
 $('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({products,settings,cart},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dogalbazar-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('JSON yedeği indirildi.')});
-$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());const valid=safeProducts(data.products);if(!valid||!data.settings||typeof data.settings!=='object')throw new Error('invalid');products=valid;settings={...DEFAULT_SETTINGS,...data.settings};cart=data.cart&&typeof data.cart==='object'?data.cart:{};saveAll();renderAdmin();storeUpdates();notify('Yedek içe aktarıldı.')}catch{notify('Yedek dosyası okunamadı veya biçimi geçersiz.')}e.target.value=''});
-$('resetData').addEventListener('click',()=>{if(confirm('Ürünler ve ayarlar başlangıç kataloğuna döndürülsün mü?')){products=safeProducts(SEED_PRODUCTS);settings={...DEFAULT_SETTINGS};cart={};saveAll();renderAdmin();storeUpdates();notify('Başlangıç kataloğu yüklendi.')}});
+$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;const previous={products,settings,cart};try{const data=JSON.parse(await file.text());const valid=safeProducts(data.products);if(!valid||!data.settings||typeof data.settings!=='object'||Array.isArray(data.settings))throw new Error('invalid');products=valid;settings={...DEFAULT_SETTINGS,...data.settings};cart=data.cart&&typeof data.cart==='object'&&!Array.isArray(data.cart)?data.cart:{};if(!saveAll())throw new Error('storage');renderAdmin();storeUpdates();notify('Yedek içe aktarıldı.')}catch{products=previous.products;settings=previous.settings;cart=previous.cart;renderAdmin();storeUpdates();notify('Yedek dosyası okunamadı veya kaydedilemedi.')}e.target.value=''});
+$('resetData').addEventListener('click',()=>{if(confirm('Ürünler ve ayarlar başlangıç kataloğuna döndürülsün mü?')){const previous={products,settings,cart};products=safeProducts(SEED_PRODUCTS);settings={...DEFAULT_SETTINGS};cart={};if(!saveAll()){products=previous.products;settings=previous.settings;cart=previous.cart;return}renderAdmin();storeUpdates();notify('Başlangıç kataloğu yüklendi.')}});
 // Modal and keyboard handling.
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.show').forEach(m=>closeModal(m.id))});window.addEventListener('popstate',routeFromUrl);
 $('yearNow').textContent=new Date().getFullYear();storeUpdates();routeFromUrl();

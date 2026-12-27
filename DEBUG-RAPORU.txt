@@ -1,0 +1,58 @@
+DOGALBAZAR - TAM DEBUG RAPORU
+Build: 2026-12-27
+
+SONUC: Kontrol edilen testler başarılı.
+
+1) RESPONSIVE EKRAN TESTLERI
+320, 350, 360, 375, 390, 414, 430, 700, 768, 980, 1280, 1440 px genişlikler kontrol edildi.
+Her genişlikte documentElement.scrollWidth ve body.scrollWidth viewport genişliğiyle aynı çıktı. Yatay sayfa taşması görülmedi.
+Mobil admin ekranında yatay kaydırmalı geniş tablo kaldırıldı ve yerini ürün yönetim kartları aldı.
+
+2) HTML / CSS / JAVASCRIPT
+- Yinelenen HTML ID: 0
+- Kırık iç sayfa bağlantısı: 0
+- Eksik yerel görsel/dosya yolu: 0
+- CSS parser hatası: 0
+- JSON-LD ayrıştırma hatası: 0
+- Sitemap XML: geçerli
+- JavaScript node --check: başarılı
+- Tarayıcı runtime hatası: 0
+- Başarısız görsel isteği: 0
+
+3) KATALOG
+- Ürün kaydı: 77
+- Kategori: 6
+- Yinelenen ürün ID: 0
+- Yinelenen ürün slug: 0
+- Sitemap'te eksik/ekstra ürün slug: 0
+- Yerel ürün/kategori görseli: 7 dosya mevcut
+
+4) FONKSIYON TESTLERI
+- Türkçe ürün araması
+- Kategori filtresi
+- Sepete ürün ekleme
+- Sepet adet artırma
+- Sepet toplamı ve WhatsApp sipariş URL'si
+- Ürün detay modalı
+- Escape ile modal kapatma
+- Ürün detay sayfası görünümü ve kataloğa dönüş
+- Admin giriş/çıkış
+- Mobil admin ürün kartlarının görünmesi
+- Admin tablosunun mobilde gizlenmesi
+- Fiyat değiştirme ve saklama
+- Ürün ekleme
+- Stok/yayın durumunu değiştirme
+- Ürün silme
+- Site ayarları ve WhatsApp numarası güncelleme
+- Ürün görseli dosyası yükleme ve saklama
+- JSON yedek indirme
+- JSON yedek içe aktarma
+- Depolama kaydı başarısız olduğunda fiyat alanının eski değere dönmesi
+- Mobil açılır menünün açılması ve bağlantı seçilince kapanması
+
+5) KALAN ÜRÜNSEL SINIRLAR
+- Bu paket statik HTML'dir. Değişiklikler yalnızca aynı tarayıcıda saklanır; cihazlar/müşteriler arasında senkronizasyon yoktur.
+- Admin şifresi istemci kodundadır; güvenli gerçek admin girişi değildir.
+- Başlangıç fiyatları güncel satış fiyatı olarak doğrulanmamıştır.
+- Ürün görselleri kategori temsili görselleridir.
+- Canlı hosting ve gerçek cihazlarda son kabul testi yapılmalıdır.
